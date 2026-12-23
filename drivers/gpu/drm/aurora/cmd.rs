@@ -1566,6 +1566,8 @@ pub(crate) fn classic_put_segment_empty_tiles(w: &mut [u8], pkt: &uapi::drm_auro
             != 0,
     );
     wr!(w;
+        /* Test only: the first word of this group, set from the flag on M1, M2 and M5. */
+        d 0xba4 => empty,
         d CLASSIC_FS_FIRST_SEGMENT_EMPTY_TILES => empty,
         d CLASSIC_FS_LAST_SEGMENT_EMPTY_TILES => empty,
     );

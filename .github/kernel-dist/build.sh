@@ -34,7 +34,7 @@ export KBUILD_BUILD_TIMESTAMP
 
 COMMIT=$(git -C "$S" rev-parse HEAD)
 [[ ${AURORA_REVISION:-} =~ ^(0|[1-9][0-9]*)$ ]] || { echo "::error::AURORA_REVISION must be a number"; exit 1; }
-LV=-aurora$AURORA_REVISION
+LV=-aurora$AURORA_REVISION-emptytiles2
 
 compiler=()
 if [[ -n ${KBUILD_CC:-} ]]; then compiler+=("CC=$KBUILD_CC"); fi

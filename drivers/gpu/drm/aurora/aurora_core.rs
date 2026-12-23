@@ -9773,8 +9773,8 @@ mod tests {
                 eqs!(
                     // Pass that isn't split, and the copy the segments start from.
                     rt_reg(&v, TILE_MODE_REG) => Some(mode), rd64(w, 0x9d8) => mode,
-                    // First and last segment. The word before them stays unused.
-                    rd32(w, 0xba4) => 0, rd32(w, 0xba8) => on, rd32(w, 0xbac) => on
+                    // First and last segment, and the word before them.
+                    rd32(w, 0xba4) => on, rd32(w, 0xba8) => on, rd32(w, 0xbac) => on
                 );
             }
             // One bit each in the register list, its copy and the two words.
@@ -9784,9 +9784,10 @@ mod tests {
                     ok!(diffs.push((at, a ^ b), GFP_KERNEL));
                 }
             }
-            eqs!(diffs.len() => 4, diffs.get(1).copied() => Some((0x9da, 1)),
-                 diffs.get(2).copied() => Some((0xba8, 1)),
-                 diffs.get(3).copied() => Some((0xbac, 1)));
+            eqs!(diffs.len() => 5, diffs.get(1).copied() => Some((0x9da, 1)),
+                 diffs.get(2).copied() => Some((0xba4, 1)),
+                 diffs.get(3).copied() => Some((0xba8, 1)),
+                 diffs.get(4).copied() => Some((0xbac, 1)));
             checks!(q.iter().eq(q_skip.iter()));
         }
     }
