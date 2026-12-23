@@ -40,7 +40,7 @@ permissions:
 
 concurrency:
   # One dispatch at a time, so that two commits never get the same number.
-  group: kernel-dist-${{ github.event.pull_request.number || 'publish' }}
+  group: kernel-dist-test-empty-tiles
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 # Keep in step with kernel-release.yml; the build job fails when they differ.
