@@ -1565,11 +1565,11 @@ pub(crate) fn classic_put_segment_empty_tiles(w: &mut [u8], pkt: &uapi::drm_auro
         (pkt.render_flags & uapi::drm_aurora_render_flags_DRM_AURORA_RENDER_PROCESS_EMPTY_TILES)
             != 0,
     );
+    /* Test only: with one sample there is nothing to resolve at the end, as on M5. */
+    let last = if pkt.samples > 1 { empty } else { 0 };
     wr!(w;
-        /* Test only: the first word of this group, set from the flag on M1, M2 and M5. */
-        d 0xba4 => empty,
         d CLASSIC_FS_FIRST_SEGMENT_EMPTY_TILES => empty,
-        d CLASSIC_FS_LAST_SEGMENT_EMPTY_TILES => empty,
+        d CLASSIC_FS_LAST_SEGMENT_EMPTY_TILES => last,
     );
 }
 
